@@ -1,0 +1,315 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #0b0e14;
+    color: #e6edf3;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Cuadrícula sutil estilo editor 3D */
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(0, 162, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 162, 255, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 820px;
+    z-index: 1;
+}
+
+/* Barra superior */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.roblox-square {
+    width: 24px;
+    height: 24px;
+    border: 5px solid #00a2ff;
+    transform: rotate(15deg);
+    display: inline-block;
+    box-shadow: 0 0 12px rgba(0, 162, 255, 0.6);
+}
+
+.brand h1 {
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.brand .accent {
+    color: #00a2ff;
+}
+
+.hud {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hud-pill {
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+}
+
+.score-pill {
+    border-color: #00a2ff;
+    color: #58a6ff;
+}
+
+/* Tarjeta estilo ventana de Roblox Studio */
+.terminal-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.terminal-header {
+    background: #0d1117;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #30363d;
+    gap: 10px;
+}
+
+.dots {
+    display: flex;
+    gap: 7px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.script-tab {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    color: #8b949e;
+}
+
+.badge {
+    background: rgba(0, 162, 255, 0.15);
+    color: #58a6ff;
+    border: 1px solid rgba(0, 162, 255, 0.4);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.question-area {
+    padding: 24px 24px 10px;
+}
+
+.question-area h2 {
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+/* Caja de código */
+.code-box {
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-left: 4px solid #00a2ff;
+    border-radius: 10px;
+    padding: 18px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #c9d1d9;
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+/* Colores de sintaxis simples */
+.kw { color: #ff7b72; font-weight: 700; }
+.fn { color: #d2a8ff; }
+.str { color: #a5d6ff; }
+.num { color: #79c0ff; }
+.cm { color: #8b949e; font-style: italic; }
+
+/* Opciones */
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 24px 24px;
+}
+
+.option-btn {
+    background: #21262d;
+    border: 2px solid #30363d;
+    color: #e6edf3;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: #00a2ff;
+    background: #282f38;
+    transform: translateY(-2px);
+}
+
+.option-btn.correct {
+    background: rgba(35, 134, 54, 0.25);
+    border-color: #2ea043;
+    color: #7ee787;
+}
+
+.option-btn.wrong {
+    background: rgba(218, 54, 51, 0.25);
+    border-color: #f85149;
+    color: #ffa198;
+}
+
+.option-btn:disabled {
+    cursor: default;
+}
+
+/* Caja de retroalimentación */
+.feedback-box {
+    background: #0d1117;
+    border-top: 1px solid #30363d;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.feedback-box p {
+    flex: 1;
+    font-size: 0.98rem;
+    line-height: 1.4;
+    color: #c9d1d9;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00a2ff, #0077cc);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 162, 255, 0.35);
+    transition: transform 0.15s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Pantalla Final */
+.result-screen {
+    padding: 40px 24px;
+    text-align: center;
+}
+
+.result-screen h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.rank-label {
+    color: #8b949e;
+    margin-bottom: 8px;
+}
+
+.dev-rank {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #00a2ff;
+    text-shadow: 0 0 20px rgba(0, 162, 255, 0.5);
+    margin-bottom: 25px;
+}
+
+.final-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    padding: 16px 28px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat-item span {
+    font-size: 0.9rem;
+    color: #8b949e;
+}
+
+.stat-item strong {
+    font-size: 1.6rem;
+    color: #7ee787;
+}
+
+@media (max-width: 650px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+}

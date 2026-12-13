@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Dev: Roblox Studio & Luau</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="brand">
+                <span class="roblox-square"></span>
+                <h1>ROBLOX STUDIO // <span class="accent">LUAU CHALLENGE</span></h1>
+            </div>
+            <div class="hud">
+                <div class="hud-pill">Reto: <span id="q-number">1</span> / 10</div>
+                <div class="hud-pill">Racha: 🔥 <span id="streak">0</span></div>
+                <div class="hud-pill score-pill">XP: <span id="score">0</span></div>
+            </div>
+        </header>
+
+        <!-- Pantalla de Juego -->
+        <main id="quiz-card" class="terminal-card">
+            <div class="terminal-header">
+                <div class="dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span id="script-name" class="script-tab">ServerScriptService / Script.lua</span>
+                <span id="difficulty-badge" class="badge">Nivel: Jr Dev</span>
+            </div>
+
+            <div class="question-area">
+                <h2 id="question-title">¿Qué hace este fragmento de código en Roblox Studio?</h2>
+                <pre class="code-box"><code id="code-snippet"></code></pre>
+            </div>
+
+            <div id="options-grid" class="options-grid"></div>
+
+            <div id="feedback-box" class="feedback-box hidden">
+                <p id="feedback-text"></p>
+                <button id="next-btn" class="btn-primary">Siguiente Reto ➔</button>
+            </div>
+        </main>
+
+        <!-- Pantalla Final -->
+        <section id="result-card" class="terminal-card result-screen hidden">
+            <h2>🏆 ¡Desafío Completado! 🏆</h2>
+            <p class="rank-label">Tu rango de desarrollador es:</p>
+            <div id="dev-rank" class="dev-rank">Senior Luau Scripter</div>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <span>XP Total</span>
+                    <strong id="final-score">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Aciertos</span>
+                    <strong id="final-correct">0 / 10</strong>
+                </div>
+            </div>
+            <button id="restart-btn" class="btn-primary">🔄 Volver a jugar</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
